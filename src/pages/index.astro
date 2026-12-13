@@ -1,11 +1,346 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/HeroSection.astro";
+import VideoReelSection from "../components/VideoReelSection.astro";
+import WorkArchiveSection from "../components/WorkArchiveSection.astro";
+import CraftSection from "../components/CraftSection.astro";
+import DesignInspectorModal from "../components/DesignInspectorModal.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+  <HeroSection />
+  <VideoReelSection />
+  <WorkArchiveSection />
+  <CraftSection />
+  <DesignInspectorModal />
+
+  <script>
+    const videosData = [
+      {
+        title: "TEASER LURUH_2026.mov",
+        meta: "FILM EDIT • 01:15",
+        driveId: "1-REy_QxI_C8ynm4XtlDJAFDg1m7mfuCC",
+        durationSec: 75,
+        durationLabel: "01:15",
+        spec: "24FPS • 1080P • .MOV",
+        caption: "TEASER LURUH_2026.mov — Cut Pacing, Transitions & Sound Design",
+        notes: "Paced teaser edit for Luruh (2026) focusing on atmospheric tension, rhythmic cut transitions, and layered sound effects."
+      },
+      {
+        title: "BTS LURUH.mov",
+        meta: "BTS DOCUMENTARY • 03:42",
+        driveId: "1-vkSJBKjfvXmy0TVu09xHXOpAbDZy593",
+        durationSec: 222,
+        durationLabel: "03:42",
+        spec: "24FPS • 1080P • .MOV",
+        caption: "BTS LURUH.mov — Behind-the-Scenes Assembly & Audio Balance",
+        notes: "Behind-the-scenes cut assembling on-set moments, production workflow, and clean dialogue/ambient sound balance."
+      },
+      {
+        title: "AFTER MOVIE MIRSANI 2026.mp4",
+        meta: "EVENT AFTERMOVIE • 02:18",
+        driveId: "1Rp9KBFSW0sv8uGjdObxQzF6Dx_B9WohM",
+        durationSec: 138,
+        durationLabel: "02:18",
+        spec: "60FPS • 1080P • .MP4",
+        caption: "AFTER MOVIE MIRSANI 2026.mp4 — Beat Sync, Speed Ramps & Energy",
+        notes: "Dynamic event aftermovie edit built around beat rhythm, motion speed-ramps, and energetic event highlights."
+      }
+    ];
+
+    const designSetsData = [
+      {
+        tag: "GRID SYSTEM 01",
+        title: "INSTAGRAM GRID LAYOUT DESIGN 1",
+        summary: "Structured Instagram grid layout paired with close-up detail inspection to keep feed rhythm cohesive across multi-post rows.",
+        files: [
+          "Instagram Grid Layout Design 1.PNG",
+          "Instagram Grid Layout Design detail 1.jpg"
+        ]
+      },
+      {
+        tag: "GRID SYSTEM 02",
+        title: "INSTAGRAM GRID LAYOUT DESIGN 2",
+        summary: "Second grid composition and close-up detail study focused on contrast, alignment, and balanced spacing between frames.",
+        files: [
+          "Instagram Grid Layout Design 2.PNG",
+          "Instagram Grid Layout Design detail 2.jpg"
+        ]
+      },
+      {
+        tag: "VISUAL & SHOW DESIGN",
+        title: "SENANDIKA, PROGRACE & VARIETY SHOW",
+        summary: "Graphic and visual layout works created for Senandika Production, Prograce Production, and Variety Show RRN.",
+        files: [
+          "Senandika Production Visual Asset",
+          "Prograce Production Visual Asset",
+          "Variety Show RRN Visual Asset"
+        ]
+      }
+    ];
+
+    let currentVidIdx = 0;
+    let currentViewMode = "drive";
+    let isTimelinePlaying = true;
+    let timelinePct = 0;
+    let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function refreshIcons() {
+      const w = window as unknown as { lucide?: { createIcons: () => void } };
+      w.lucide?.createIcons();
+    }
+
+    function showToast(message: string) {
+      const banner = document.getElementById("toastBanner");
+      const msgEl = document.getElementById("toastMessage");
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
+
+    function selectVideo(index: number) {
+      currentVidIdx = index;
+      const vid = videosData[index];
+
+      (document.getElementById("activeVideoTitle") as HTMLElement).textContent = vid.title;
+      (document.getElementById("activeVideoMeta") as HTMLElement).textContent = vid.meta;
+      (document.getElementById("activeVideoNotes") as HTMLElement).textContent = vid.notes;
+      (document.getElementById("timelineCaption") as HTMLElement).textContent = vid.caption;
+      (document.getElementById("specReadout") as HTMLElement).textContent = vid.spec;
+      (document.getElementById("totalTimeReadout") as HTMLElement).textContent = vid.durationLabel;
+
+      (document.getElementById("driveVideoIframe") as HTMLIFrameElement).src =
+        `https://drive.google.com/file/d/${vid.driveId}/preview`;
+      (document.getElementById("directDriveLink") as HTMLAnchorElement).href =
+        `https://drive.google.com/file/d/${vid.driveId}/view`;
+
+      document.querySelectorAll(".vid-tab").forEach((tab, idx) => {
+        if (idx === index) {
+          tab.classList.add("border-[#dc1e24]", "bg-[#181012]");
+          tab.classList.remove("border-white/10", "bg-[#111115]");
+        } else {
+          tab.classList.remove("border-[#dc1e24]", "bg-[#181012]");
+          tab.classList.add("border-white/10", "bg-[#111115]");
+        }
+      });
+
+      timelinePct = 0;
+      (document.getElementById("timelineSlider") as HTMLInputElement).value = "0";
+    }
+
+    function setPlayerView(mode: "drive" | "timeline") {
+      currentViewMode = mode;
+      const iframe = document.getElementById("driveVideoIframe");
+      const timelineBox = document.getElementById("timelineCanvasView");
+      const btnDrive = document.getElementById("btnViewDrive");
+      const btnTimeline = document.getElementById("btnViewTimeline");
+
+      if (mode === "drive") {
+        iframe?.classList.remove("hidden");
+        timelineBox?.classList.add("hidden");
+        timelineBox?.classList.remove("flex");
+
+        if (btnDrive) btnDrive.className = "rounded-lg bg-[#dc1e24] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase transition";
+        if (btnTimeline) btnTimeline.className = "rounded-lg border border-white/15 bg-[#0d0d11] px-3 py-1.5 text-[11px] font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:text-white";
+      } else {
+        iframe?.classList.add("hidden");
+        timelineBox?.classList.remove("hidden");
+        timelineBox?.classList.add("flex");
+
+        if (btnTimeline) btnTimeline.className = "rounded-lg bg-[#dc1e24] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase transition";
+        if (btnDrive) btnDrive.className = "rounded-lg border border-white/15 bg-[#0d0d11] px-3 py-1.5 text-[11px] font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:text-white";
+        resizeTimelineCanvas();
+      }
+    }
+
+    function filterArchive(type: string) {
+      document.querySelectorAll(".archive-filter").forEach((btn) => {
+        if (btn.getAttribute("data-filter") === type) {
+          btn.className = "archive-filter rounded-lg bg-[#dc1e24] px-4 py-2 text-xs font-bold tracking-wider text-white uppercase transition";
+        } else {
+          btn.className = "archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white";
+        }
+      });
+
+      document.querySelectorAll(".archive-card").forEach((card) => {
+        if (type === "ALL" || card.getAttribute("data-type") === type) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    function openDesignInspector(idx: number) {
+      const item = designSetsData[idx];
+      (document.getElementById("modalDesignTag") as HTMLElement).textContent = item.tag;
+      (document.getElementById("modalDesignTitle") as HTMLElement).textContent = item.title;
+      (document.getElementById("modalDesignSummary") as HTMLElement).textContent = item.summary;
+
+      const filesBox = document.getElementById("modalDesignFiles");
+      if (filesBox) {
+        filesBox.innerHTML = item.files
+          .map(
+            (fileName) => `
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-[#181820] px-4 py-3 text-xs">
+            <span class="font-medium text-white">${fileName}</span>
+            <span class="font-mono text-[10px] text-[#ff2e35] uppercase">DESIGN ASSET</span>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      const modal = document.getElementById("designInspectorModal");
+      modal?.classList.remove("hidden");
+      modal?.classList.add("flex");
+    }
+
+    function closeDesignInspector() {
+      const modal = document.getElementById("designInspectorModal");
+      modal?.classList.add("hidden");
+      modal?.classList.remove("flex");
+    }
+
+    const tCanvas = document.getElementById("editTimelineCanvas") as HTMLCanvasElement | null;
+    const tCtx = tCanvas?.getContext("2d") || null;
+
+    function resizeTimelineCanvas() {
+      if (!tCanvas || !tCanvas.parentElement) return;
+      tCanvas.width = tCanvas.parentElement.clientWidth;
+      tCanvas.height = tCanvas.parentElement.clientHeight;
+    }
+
+    function toggleTimelinePlay() {
+      isTimelinePlaying = !isTimelinePlaying;
+      const eq = document.getElementById("eqContainer");
+      const cIcon = document.getElementById("timelineCenterIcon");
+      const bIcon = document.getElementById("timelineBarIcon");
+
+      if (isTimelinePlaying) {
+        eq?.classList.remove("eq-paused");
+        cIcon?.setAttribute("data-lucide", "pause");
+        bIcon?.setAttribute("data-lucide", "pause");
+      } else {
+        eq?.classList.add("eq-paused");
+        cIcon?.setAttribute("data-lucide", "play");
+        bIcon?.setAttribute("data-lucide", "play");
+      }
+      refreshIcons();
+    }
+
+    function setupEqBars() {
+      const eq = document.getElementById("eqContainer");
+      if (!eq) return;
+      eq.innerHTML = "";
+      for (let i = 0; i < 44; i++) {
+        const bar = document.createElement("span");
+        bar.className = "eq-wave h-full flex-1 rounded-t bg-[#dc1e24]";
+        bar.style.animationDelay = `${(i % 8) * 0.11}s`;
+        eq.appendChild(bar);
+      }
+    }
+
+    function drawTimelineLoop() {
+      if (currentViewMode === "timeline" && tCanvas && tCtx && tCanvas.width > 0 && tCanvas.height > 0) {
+        const vid = videosData[currentVidIdx];
+        const w = tCanvas.width;
+        const h = tCanvas.height;
+
+        tCtx.fillStyle = "#070709";
+        tCtx.fillRect(0, 0, w, h);
+
+        const rad = tCtx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.45);
+        rad.addColorStop(0, "rgba(220, 30, 36, 0.22)");
+        rad.addColorStop(1, "rgba(7, 7, 9, 0)");
+        tCtx.fillStyle = rad;
+        tCtx.fillRect(0, 0, w, h);
+
+        const t = Date.now() * 0.004;
+        tCtx.beginPath();
+        tCtx.strokeStyle = "#ff2e35";
+        tCtx.lineWidth = 2;
+        for (let x = 0; x < w; x += 6) {
+          const wave = isTimelinePlaying ? Math.sin(x * 0.02 + t) * Math.cos(x * 0.009 - t) * 32 : 3;
+          const y = h * 0.5 + wave;
+          if (x === 0) tCtx.moveTo(x, y);
+          else tCtx.lineTo(x, y);
+        }
+        tCtx.stroke();
+
+        if (isTimelinePlaying) {
+          timelinePct = (timelinePct + 0.07) % 100;
+          const slider = document.getElementById("timelineSlider") as HTMLInputElement | null;
+          if (slider) slider.value = timelinePct.toFixed(1);
+        }
+
+        const sec = Math.floor((timelinePct / 100) * vid.durationSec);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        const ff = String(Math.floor((timelinePct * 24) % 24)).padStart(2, "0");
+        const tcEl = document.getElementById("tcReadout");
+        if (tcEl) tcEl.textContent = `00:${mm}:${ss}:${ff}`;
+      }
+      requestAnimationFrame(drawTimelineLoop);
+    }
+
+    document.querySelectorAll(".vid-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-vid-index"));
+        selectVideo(idx);
+      });
+    });
+
+    document.getElementById("btnViewDrive")?.addEventListener("click", () => setPlayerView("drive"));
+    document.getElementById("btnViewTimeline")?.addEventListener("click", () => setPlayerView("timeline"));
+
+    document.querySelectorAll(".archive-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-filter") || "ALL";
+        filterArchive(type);
+      });
+    });
+
+    document.querySelectorAll("[data-play-vid]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.getAttribute("data-play-vid"));
+        selectVideo(idx);
+        document.getElementById("reel-suite")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Playing " + videosData[idx].title);
+      });
+    });
+
+    document.querySelectorAll("[data-design-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.getAttribute("data-design-idx"));
+        openDesignInspector(idx);
+      });
+    });
+
+    document.getElementById("closeModalBtn")?.addEventListener("click", closeDesignInspector);
+    document.getElementById("timelineCenterPlayBtn")?.addEventListener("click", toggleTimelinePlay);
+    document.getElementById("timelineBarPlayBtn")?.addEventListener("click", toggleTimelinePlay);
+    document.getElementById("timelineSlider")?.addEventListener("input", (e) => {
+      timelinePct = parseFloat((e.target as HTMLInputElement).value);
+    });
+
+    document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
+      const email = "anwar.editdesign@gmail.com";
+      await navigator.clipboard.writeText(email);
+      showToast("Copied email: " + email);
+    });
+
+    window.addEventListener("resize", resizeTimelineCanvas);
+
+    refreshIcons();
+    setupEqBars();
+    resizeTimelineCanvas();
+    drawTimelineLoop();
+  </script>
+</BaseLayout>

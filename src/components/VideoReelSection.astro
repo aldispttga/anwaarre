@@ -1,0 +1,119 @@
+<section id="reel-suite" class="border-b border-white/10 bg-[#0b0b0e] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs font-bold tracking-[0.18em] text-[#ff2e35] uppercase">VIDEO PLAYBACK SUITE</p>
+          <h2 class="font-display-header mt-1 text-4xl text-white sm:text-5xl">EDITED VIDEO REEL</h2>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-[#a1a1aa] sm:text-sm">
+          Switch directly between Mohammad Anwar's edited video files hosted on Google Drive, or toggle the interactive timeline waveform view.
+        </p>
+      </div>
+
+      <!-- Video Selector Tabs -->
+      <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <button data-vid-index="0" id="vidTab-0" class="vid-tab flex items-center justify-between rounded-xl border border-[#dc1e24] bg-[#181012] p-4 text-left transition">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase">01 • TEASER FILM (.MOV)</span>
+            <span class="mt-1 block text-sm font-bold text-white">TEASER LURUH_2026.mov</span>
+          </div>
+          <i data-lucide="play-circle" class="h-5 w-5 shrink-0 text-[#ff2e35]"></i>
+        </button>
+
+        <button data-vid-index="1" id="vidTab-1" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">02 • BTS DOCUMENTARY (.MOV)</span>
+            <span class="mt-1 block text-sm font-bold text-white">BTS LURUH.mov</span>
+          </div>
+          <i data-lucide="film" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+
+        <button data-vid-index="2" id="vidTab-2" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">03 • EVENT AFTERMOVIE (.MP4)</span>
+            <span class="mt-1 block text-sm font-bold text-white">AFTER MOVIE MIRSANI 2026.mp4</span>
+          </div>
+          <i data-lucide="clapperboard" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+      </div>
+
+      <!-- Player Container -->
+      <div class="mt-5 overflow-hidden rounded-2xl border border-white/15 bg-[#101014] shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#15151a] px-4 py-3 sm:px-6">
+          <div class="flex items-center gap-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ff2e35]"></span>
+            <span id="activeVideoTitle" class="text-xs font-bold tracking-wider text-white uppercase sm:text-sm">
+              TEASER LURUH_2026.mov
+            </span>
+            <span id="activeVideoMeta" class="hidden rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] text-[#a1a1aa] sm:inline-block">
+              FILM EDIT • 01:15
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btnViewDrive" class="rounded-lg bg-[#dc1e24] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase transition">
+              DRIVE PLAYER
+            </button>
+            <button id="btnViewTimeline" class="rounded-lg border border-white/15 bg-[#0d0d11] px-3 py-1.5 text-[11px] font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:text-white">
+              TIMELINE VIEW
+            </button>
+            <a id="directDriveLink" href="https://drive.google.com/file/d/1-REy_QxI_C8ynm4XtlDJAFDg1m7mfuCC/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:border-[#dc1e24]">
+              <span>Drive File</span>
+              <i data-lucide="external-link" class="h-3 w-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative aspect-video w-full bg-black">
+          <iframe
+            id="driveVideoIframe"
+            src="https://drive.google.com/file/d/1-REy_QxI_C8ynm4XtlDJAFDg1m7mfuCC/preview"
+            class="h-full w-full border-0"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            title="Mohammad Anwar Video Player">
+          </iframe>
+
+          <div id="timelineCanvasView" class="relative hidden h-full w-full flex-col justify-between overflow-hidden bg-[#070709]">
+            <canvas id="editTimelineCanvas" class="absolute inset-0 h-full w-full"></canvas>
+
+            <div class="relative z-10 flex items-center justify-between p-4 sm:p-6">
+              <span class="rounded-md border border-white/15 bg-black/75 px-3 py-1 font-mono text-xs text-[#ff2e35]">
+                TC <span id="tcReadout">00:00:00:00</span>
+              </span>
+              <span id="specReadout" class="rounded-md border border-white/15 bg-black/75 px-3 py-1 font-mono text-[11px] text-white/80">
+                24FPS • 1080P • STEREO MIX
+              </span>
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center px-4 text-center">
+              <button id="timelineCenterPlayBtn" class="flex h-16 w-16 items-center justify-center rounded-full border border-[#ff2e35] bg-[#dc1e24]/90 text-white shadow-xl transition hover:scale-105">
+                <i id="timelineCenterIcon" data-lucide="pause" class="h-6 w-6 fill-current"></i>
+              </button>
+              <p id="timelineCaption" class="mt-3 rounded-full bg-black/75 px-4 py-1 text-xs text-[#d4d4d8]">
+                TEASER LURUH_2026.mov — Cut Pacing, Transitions &amp; Sound Design
+              </p>
+            </div>
+
+            <div class="relative z-10 border-t border-white/10 bg-black/85 px-4 py-3 sm:px-6">
+              <div class="mb-2 flex items-center gap-3">
+                <button id="timelineBarPlayBtn" class="text-white hover:text-[#ff2e35]">
+                  <i id="timelineBarIcon" data-lucide="pause" class="h-4 w-4"></i>
+                </button>
+                <input id="timelineSlider" type="range" min="0" max="100" value="0" class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-white/20 accent-[#ff2e35]" />
+                <span id="totalTimeReadout" class="font-mono text-xs text-[#a1a1aa]">01:15</span>
+              </div>
+              <div id="eqContainer" class="flex h-4 items-end gap-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 bg-[#111115] px-4 py-3.5 text-xs text-[#a1a1aa] sm:px-6 sm:text-sm">
+          <span class="font-semibold text-white">Editing Notes: </span>
+          <span id="activeVideoNotes">
+            Paced teaser edit for Luruh (2026) focusing on atmospheric tension, rhythmic cut transitions, and layered sound effects.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>

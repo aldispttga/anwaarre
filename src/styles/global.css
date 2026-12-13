@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --bg-obsidian: #080809;
+  --bg-surface: #111114;
+  --bg-elevated: #17171c;
+  --crimson-accent: #dc1e24;
+  --crimson-bright: #ff2e35;
+  --text-primary: #f7f7f8;
+  --text-secondary: #a1a1aa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-display-header {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle Editorial Grid & Crimson Atmosphere */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.crimson-orb-left {
+  background: radial-gradient(circle, rgba(220, 30, 36, 0.24) 0%, rgba(220, 30, 36, 0.06) 45%, transparent 72%);
+}
+
+.crimson-orb-right {
+  background: radial-gradient(circle, rgba(255, 46, 53, 0.2) 0%, rgba(120, 10, 14, 0.08) 48%, transparent 74%);
+}
+
+/* Portrait Framing with Soft Bottom Edge */
+.portrait-frame {
+  mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080809;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dc1e24;
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.eq-wave {
+  transform-origin: bottom;
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+.eq-paused .eq-wave {
+  animation-play-state: paused;
+  transform: scaleY(0.22);
+}
