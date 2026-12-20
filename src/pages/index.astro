@@ -21,7 +21,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "FILM EDIT • 01:15",
         driveId: "1PlxJpPEaF-skN7w291Pzoy5nrHRuQQgS",
         durationSec: 75,
-        durationLabel: "01:15",
         spec: "24FPS • 1080P • .MOV",
         notes: "Paced narrative film teaser for Luruh (2026), built around escalating dramatic tension, rhythmic cut transitions, and layered ambient sound design to hook viewers without spoiling key plot beats."
       },
@@ -30,7 +29,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "BTS DOCUMENTARY • 03:42",
         driveId: "1iOtHcitPbynpm5F9hIHrzDvXMINxjX02",
         durationSec: 222,
-        durationLabel: "03:42",
         spec: "24FPS • 1080P • .MOV",
         notes: "Behind-the-scenes cut assembling on-set moments, production workflow, and clean dialogue/ambient sound balance."
       },
@@ -39,7 +37,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "EVENT AFTERMOVIE • 02:18",
         driveId: "1KrIKBhCx3ngcXL3HEGAtyiouv4QuZGCX",
         durationSec: 138,
-        durationLabel: "02:18",
         spec: "60FPS • 1080P • .MP4",
         notes: "Dynamic event aftermovie edit built around beat rhythm, motion speed-ramps, and energetic event highlights."
       },
@@ -48,7 +45,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "EVENT AFTERMOVIE • 02:59",
         driveId: "SgFNCRw7DoM3nupgZNdffsIy_AZy9_M7",
         durationSec: 138,
-        durationLabel: "02:59",
         spec: "60FPS • 1080P • .MP4",
         notes: "Graduation event aftermovie for Akademi Komunikasi Radya Binatama (AKRB) Yogyakarta (2025), balancing formal ceremonial coverage with candid celebratory moments and warm color grading."
       },
@@ -57,7 +53,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "COMPANY PROFILE • 08:01",
         driveId: "1HJmRJmsYrVFHzPEqdagnhvxlfF_Fcd-r",
         durationSec: 138,
-        durationLabel: "08:01",
         spec: "60FPS • 1080P • .MP4",
         notes: "Institutional profile/documentation edit for Dinas Perikanan Kabupaten Pasuruan, structured for clear narrative flow, clean B-roll sequencing, and balanced voiceover/ambient audio."
       },
@@ -66,7 +61,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "EVENT AFTERMOVIE • 04:12",
         driveId: "1XLK6lTixpuvB_DyEMYekPJaB8bH2wURs",
         durationSec: 138,
-        durationLabel: "04:12",
         spec: "60FPS • 1080P • .MP4",
         notes: "Event recap edit for SD Muhammadiyah Pakel Yogyakarta, weaving stage performances, student moments, and cohesive musical pacing into a clean commemorative highlight reel."
       },
@@ -75,9 +69,24 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
         meta: "ID'S PROGRAM • 00:15",
         driveId: "12MK1UntsXgMbT_1AkeQvcZTq5kH-auVe",
         durationSec: 138,
-        durationLabel: "04:12",
         spec: "60FPS • 1080P • .MP4",
         notes: "Short-form program bumper edit engineered for instant visual impact, snappy transitions, and tight audio-visual sync to frame broadcast/program segments."
+      },
+      {
+        title: "POST IG.mov",
+        meta: "YOUTUBE PODCAST • 00:47",
+        driveId: "1fk1YkuWRzHIbitxue3x-gKUfs9OzanIs",
+        durationSec: 138,
+        spec: "60FPS • 1080P • .MP4",
+        notes: "Retention-focused vertical social edit crafted with a tight opening hook, beat-synced cuts, and clean mobile-first framing for Instagram."
+      },
+       {
+        title: "RESEPSI WEDDING FATIM TAMYIS.mov",
+        meta: "RESEPSI WEDDING• 03:00",
+        driveId: "1a0eTXscyeNZr-PpxlGzpzO5xZ3P_9AZm",
+        durationSec: 138,
+        spec: "60FPS • 1080P • .MP4",
+        notes: "Intimate wedding reception highlight for Fatim & Tamyis capturing emotional vows, guest warmth, and soft romantic color grading with smooth cinematic pacing."
       }
     ];
 
@@ -114,7 +123,6 @@ import DesignInspectorModal from "../components/DesignInspectorModal.astro";
   (document.getElementById("activeVideoMeta") as HTMLElement).textContent = vid.meta;
   (document.getElementById("activeVideoNotes") as HTMLElement).textContent = vid.notes;
   (document.getElementById("specReadout") as HTMLElement).textContent = vid.spec;
-  (document.getElementById("totalTimeReadout") as HTMLElement).textContent = vid.durationLabel;
 
   (document.getElementById("driveVideoIframe") as HTMLIFrameElement).src =
     `https://drive.google.com/file/d/${vid.driveId}/preview`;
