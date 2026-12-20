@@ -1,165 +1,634 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+
+---
+
 <section id="work-archive" class="border-b border-white/10 bg-[#080809] py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-5 sm:px-8">
       <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
           <p class="font-mono text-xs font-bold tracking-[0.18em] text-[#ff2e35] uppercase">SELECTED OUTPUTS</p>
-          <h2 class="font-display-header mt-1 text-4xl text-white sm:text-5xl">EDITING &amp; DESIGN WORKS</h2>
+          <h2 class="font-display-header mt-1 text-4xl text-white sm:text-5xl">MY WORKS</h2>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <button data-filter="ALL" class="archive-filter rounded-lg bg-[#dc1e24] px-4 py-2 text-xs font-bold tracking-wider text-white uppercase transition">
-            ALL (6)
+            ALL (10)
           </button>
-          <button data-filter="EDITING" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
-            VIDEO EDITING (3)
+          <button data-filter="FILM" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
+            FILM (2)
+          </button>
+          <button data-filter="COMMERCIAL" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
+            COMMERCIAL (5)
           </button>
           <button data-filter="DESIGN" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
-            VISUAL &amp; GRID DESIGN (3)
+            DESIGN (3)
           </button>
         </div>
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <!-- 1. TEASER LURUH_2026.mov -->
-        <article data-type="EDITING" data-play-vid="0" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#2d0709] via-[#111115] to-[#080809] p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono text-[10px] text-[#ff2e35]">
-              <span>VIDEO EDIT • .MOV</span>
+        <article
+          data-type="FILM"
+          data-play-vid="0"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/luruh-teaser.webp`}
+              alt="Teaser Luruh 2026 frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>FILM</span>
               <span>01:15</span>
             </div>
-            <div>
-              <span class="block text-[10px] font-bold tracking-[0.2em] text-[#a1a1aa] uppercase">NARRATIVE TEASER</span>
-              <h3 class="font-display-header mt-1 text-3xl text-white">TEASER LURUH_2026</h3>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                NARRATIVE TEASER
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">LURUH TEASER</h3>
+              <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
-            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white group-hover:bg-[#dc1e24] transition">
-              <i data-lucide="play" class="h-3 w-3 fill-current"></i>
-              <span>Play in Player</span>
-            </span>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">TEASER LURUH_2026.mov</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Teaser edit and sound design cut emphasizing suspenseful pacing and clean audio balance.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Paced narrative film teaser for Luruh (2026), built around escalating dramatic tension, rhythmic cut transitions, and layered ambient sound design.
             </p>
           </div>
         </article>
-
+        
         <!-- 2. BTS LURUH.mov -->
-        <article data-type="EDITING" data-play-vid="1" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-tr from-[#0c0c0f] via-[#1a1214] to-[#3b0b0e] p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono text-[10px] text-white/75">
-              <span>DOCUMENTARY CUT • .MOV</span>
-              <span>03:42</span>
+        <article
+          data-type="FILM"
+          data-play-vid="1"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/luruh-bts.webp`}
+              alt="BTS Luruh 2026 frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>FILM</span>
+              <span>03:45</span>
             </div>
-            <div>
-              <span class="block text-[10px] font-bold tracking-[0.2em] text-[#ff2e35] uppercase">BEHIND THE SCENES</span>
-              <h3 class="font-display-header mt-1 text-3xl text-white">BTS LURUH</h3>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                BEHIND THE SCENES
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">LURUH BEHIND THE SCENES</h3>
+              <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
-            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white group-hover:bg-[#dc1e24] transition">
-              <i data-lucide="play" class="h-3 w-3 fill-current"></i>
-              <span>Play in Player</span>
-            </span>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">BTS LURUH.mov</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Behind-the-scenes production cut assembling on-set moments, crew workflow, and ambient sound.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Behind-the-scenes cut assembling on-set moments, production workflow, and clean dialogue/ambient sound balance.
             </p>
           </div>
         </article>
 
         <!-- 3. AFTER MOVIE MIRSANI 2026.mp4 -->
-        <article data-type="EDITING" data-play-vid="2" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-bl from-[#540c10] via-[#151113] to-[#09090b] p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono text-[10px] text-[#ff2e35]">
-              <span>EVENT AFTERMOVIE • .MP4</span>
+        <article
+          data-type="COMMERCIAL"
+          data-play-vid="2"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/mirsani-2026.webp`}
+              alt="MIRSANI 2026 frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>COMMERCIAL</span>
               <span>02:18</span>
             </div>
-            <div>
-              <span class="block text-[10px] font-bold tracking-[0.2em] text-[#a1a1aa] uppercase">HIGH-ENERGY RECAP</span>
-              <h3 class="font-display-header mt-1 text-3xl text-white">AFTER MOVIE MIRSANI 2026</h3>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                HIGH-ENERGY RECAP
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">MIRSANI AFTERMOVIES</h3>
+             <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
-            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white group-hover:bg-[#dc1e24] transition">
-              <i data-lucide="play" class="h-3 w-3 fill-current"></i>
-              <span>Play in Player</span>
-            </span>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">AFTER MOVIE MIRSANI 2026.mp4</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Dynamic event aftermovie edit built around beat rhythm, motion speed-ramps, and energetic highlights.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Behind-the-scenes cut assembling on-set moments, production workflow, and clean dialogue/ambient sound balance.
             </p>
           </div>
         </article>
 
-        <!-- 4. Instagram Grid Layout Design 1 -->
-        <article data-type="DESIGN" data-design-idx="0" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#141419] p-5 flex flex-col justify-between">
-            <div class="grid grid-cols-3 gap-1.5 rounded-lg border border-white/10 bg-[#0b0b0e] p-2">
-              <div class="h-8 rounded bg-[#dc1e24]/35"></div>
-              <div class="h-8 rounded bg-white/10"></div>
-              <div class="h-8 rounded bg-white/15"></div>
-              <div class="h-8 rounded bg-white/10"></div>
-              <div class="h-8 rounded bg-[#dc1e24]/25"></div>
-              <div class="h-8 rounded bg-white/10"></div>
+        <!--AFTER MOVIE WISUDA-->
+        <article
+          data-type="COMMERCIAL"
+          data-play-vid="3"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/akrb-grad-2025.webp`}
+              alt="AKRB Graduation Ceremony 2025 frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>COMMERCIAL</span>
+              <span>02:59</span>
             </div>
-            <div class="flex items-center justify-between pt-2">
-              <span class="font-mono text-[10px] text-[#ff2e35]">DESIGN • GRID 01</span>
-              <span class="text-[11px] font-semibold text-white group-hover:text-[#ff2e35]">Inspect Layout →</span>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                CEREMONIAL RECAP
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">AKRB GRADUATION AFTERMOVIES</h3>
+              <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">Instagram Grid Layout Design 1.PNG</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Modular feed composition and detail layout (Instagram Grid Layout Design detail 1.jpg) balancing typography and visual hierarchy.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Graduation event aftermovie for Akademi Komunikasi Radya Binatama (AKRB) Yogyakarta (2025), balancing formal ceremonial coverage with candid celebratory moments and warm color grading.
             </p>
           </div>
         </article>
 
-        <!-- 5. Instagram Grid Layout Design 2 -->
-        <article data-type="DESIGN" data-design-idx="1" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#141419] p-5 flex flex-col justify-between">
-            <div class="grid grid-cols-3 gap-1.5 rounded-lg border border-white/10 bg-[#0b0b0e] p-2">
-              <div class="h-8 rounded bg-white/15"></div>
-              <div class="h-8 rounded bg-[#dc1e24]/30"></div>
-              <div class="h-8 rounded bg-white/10"></div>
-              <div class="h-8 rounded bg-[#dc1e24]/20"></div>
-              <div class="h-8 rounded bg-white/15"></div>
-              <div class="h-8 rounded bg-[#dc1e24]/35"></div>
+        <!--DINAS PERIKANAN PASURUAN COMPANY PROFILE -->
+        <article
+          data-type="COMMERCIAL"
+          data-play-vid="4"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/perikanan-pasuruan.webp`}
+              alt="Dinas Perikanan Kabupaten Pasuruan frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>COMMERCIAL</span>
+              <span>08:01</span>
             </div>
-            <div class="flex items-center justify-between pt-2">
-              <span class="font-mono text-[10px] text-[#ff2e35]">DESIGN • GRID 02</span>
-              <span class="text-[11px] font-semibold text-white group-hover:text-[#ff2e35]">Inspect Layout →</span>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                INSTITUTIONAL PROFILE
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">DINAS PERIKANAN PASURUAN COMPANY PROFILE</h3>
+              <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">Instagram Grid Layout Design 2.PNG</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Second feed system with close-up detail inspection (Instagram Grid Layout Design detail 2.jpg) for cohesive brand presentation.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Institutional profile/documentation edit for Dinas Perikanan Kabupaten Pasuruan, structured for clear narrative flow, clean B-roll sequencing, and balanced voiceover/ambient audio.
             </p>
           </div>
         </article>
 
-        <!-- 6. Senandika, Prograce & Variety Show Visuals -->
-        <article data-type="DESIGN" data-design-idx="2" class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/70">
-          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-tr from-[#101014] via-[#1c1013] to-[#2e090c] p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono text-[10px] text-[#ff2e35]">
-              <span>VISUAL DESIGN • 3 FILES</span>
-              <span>DRIVE ASSETS</span>
+        <!--MUHAMADIYYAH PAKEL YOGYAKARTA -->
+        <article
+          data-type="COMMERCIAL"
+          data-play-vid="5"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/muh-pakel.webp`}
+              alt="Farewell Party SD MUH Pakel Yogyakarta frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/30"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>COMMERCIAL</span>
+              <span>04:12</span>
             </div>
-            <div>
-              <span class="block text-[10px] font-bold tracking-[0.2em] text-[#a1a1aa] uppercase">GRAPHIC &amp; SHOW VISUALS</span>
-              <h3 class="font-display-header mt-1 text-2xl leading-tight text-white">SENANDIKA • PROGRACE • VARIETY SHOW</h3>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                EVENT MONTAGE
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">FAREWELL PARTY SD MUH PAKEL YOGYAKARTA</h3>
+              <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
             </div>
-            <span class="text-[11px] font-semibold text-white group-hover:text-[#ff2e35]">Inspect Visuals →</span>
           </div>
-          <div class="p-5">
-            <h4 class="text-sm font-bold text-white">Production &amp; Variety Show Designs</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
-              Visual design assets for Senandika Production, Prograce Production, and Variety Show RRN.
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Event recap edit for SD Muhammadiyah Pakel Yogyakarta, weaving stage performances, student moments, and cohesive musical pacing into a clean commemorative highlight reel.
+            </p>
+          </div>
+        </article>
+
+        <!--KKN BUMPER -->
+        <article
+          data-type="COMMERCIAL"
+          data-play-vid="6"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/kkn.webp`}
+              alt="ID'S PROGRAM frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/50"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>COMMERCIAL</span>
+              <span>00:15</span>
+            </div>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                BROADCAST BUMPER
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">KKN VARIETY SHOW ID'S PROGRAM</h3>
+             <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Short-form program bumper edit engineered for instant visual impact, snappy transitions, and tight audio-visual sync to frame broadcast/program segments.
+            </p>
+          </div>
+        </article>
+
+        <!--KKN Variety show-->
+        <article
+          data-type="DESIGN"
+          data-design-idx="0"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <!-- Match video card's h-56 media box & dark scrim -->
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-[#121216] p-5">
+            <img
+              src={`${base}design/instagram-layout-1.webp`}
+              alt="Instagram Grid Layout 2"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/90 via-[#0b0b0e]/35 to-black/35"></div>
+
+            <!-- Top row: category + badge (matches video cards) -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-white/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+              <span>DESIGN</span>
+            </div>
+
+            <!-- Bottom overlay: red caption, bold display title, and action pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                INSTAGRAM LAYOUT SYSTEM
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                 "KKN" INSTAGRAM GRID
+              </h3>
+             <span
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span>Inspect Layout</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom description block (matches video cards) -->
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Multi-tile Instagram feed layout for a variety show program called "KKN", pairing teaser tiles with production crew role blocks.
+            </p>
+          </div>
+        </article>
+
+        <!--Senandika FM -->
+         <article
+          data-type="DESIGN"
+          data-design-idx="1"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <!-- Match video card's h-56 media box & dark scrim -->
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-[#121216] p-5">
+            <img
+              src={`${base}design/instagram-layout-2.webp`}
+              alt="Instagram Grid Layout 2"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/90 via-[#0b0b0e]/35 to-black/35"></div>
+
+            <!-- Top row: category + badge (matches video cards) -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-white/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+              <span>DESIGN</span>
+            </div>
+
+            <!-- Bottom overlay: red caption, bold display title, and action pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                INSTAGRAM LAYOUT SYSTEM
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                SENANDIKA INSTAGRAM GRID
+              </h3>
+             <span
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span>Inspect Layout</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom description block (matches video cards) -->
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Instagram feed system combining teaser frames and production credit tiles for a consistent social grid.
+            </p>
+          </div>
+        </article>
+
+        <!--LURUH POSTER -->
+         <article
+          data-type="DESIGN"
+          data-design-idx="2"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <!-- Match video card's h-56 media box & dark scrim -->
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-[#121216] p-5">
+            <img
+              src={`${base}design/luruh-poster.webp`}
+              alt="Instagram Grid Layout 2"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/90 via-[#0b0b0e]/35 to-black/35"></div>
+
+            <!-- Top row: category + badge (matches video cards) -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-white/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+              <span>DESIGN</span>
+            </div>
+
+            <!-- Bottom overlay: red caption, bold display title, and action pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                SHORT FILM POSTER
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                LURUH
+              </h3>
+             <span
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span>Inspect Layout</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom description block (matches video cards) -->
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Key visual and poster artwork for Luruh, built around dramatic mood and clear title hierarchy.
             </p>
           </div>
         </article>
       </div>
     </div>
   </section>
+
+<div
+  id="designModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="designModalTitle"
+>
+  <div class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/15 bg-[#111115] p-6 shadow-2xl">
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+      <div>
+        <span id="designModalCode" class="font-mono text-[11px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase">
+          DESIGN • GRID 01
+        </span>
+        <h3 id="designModalTitle" class="font-display-header mt-1 text-3xl text-white">
+          Instagram Grid Layout 1
+        </h3>
+      </div>
+      <button
+        id="closeDesignModalBtn"
+        type="button"
+        class="rounded-lg border border-white/15 bg-[#18181d] px-3 py-1.5 font-mono text-xs text-white transition hover:border-[#dc1e24] hover:bg-[#dc1e24]"
+      >
+        ESC / CLOSE ✕
+      </button>
+    </div>
+
+    <!-- Main Layout & Detail Images -->
+    <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="overflow-hidden rounded-xl border border-white/10 bg-[#09090c]">
+        <p class="border-b border-white/10 px-3 py-2 font-mono text-[10px] text-[#a1a1aa]">FULL LAYOUT</p>
+        <img
+          id="designModalImg"
+          src=""
+          alt=""
+          class="max-h-[55vh] w-full object-contain"
+        />
+      </div>
+
+      <div id="designModalDetailWrap" class="overflow-hidden rounded-xl border border-white/10 bg-[#09090c]">
+        <p class="border-b border-white/10 px-3 py-2 font-mono text-[10px] text-[#a1a1aa]">DETAIL VIEW</p>
+        <img
+          id="designModalDetailImg"
+          src=""
+          alt=""
+          class="max-h-[55vh] w-full object-contain"
+        />
+      </div>
+    </div>
+
+    <!-- Description -->
+    <p id="designModalDesc" class="mt-4 text-xs leading-relaxed text-[#a1a1aa] sm:text-sm"></p>
+  </div>
+</div>
+
+<script define:vars={{ base: import.meta.env.BASE_URL.replace(/\/?$/, "/") }}>
+  const designsData = [
+    {
+      code: "DESIGN • GRID 01",
+      title: "Instagram Grid Layout 1",
+      image: `${base}design/instagram-layout-1.webp`,
+      detailImage: `${base}design/instagram-layout-1-detail.webp`,
+      description:
+        "Designed to structure a cohesive multi-post feed around program announcements and crew credits, balancing announcement frames with individual role tiles for a clear profile rhythm."
+    },
+    {
+      code: "DESIGN • GRID 02",
+      title: "Instagram Grid Layout 2",
+      image: `${base}design/instagram-layout-2.webp`,
+      detailImage: `${base}design/instagram-layout-2-detail.webp`,
+      description:  
+        "Detail crop showcasing how crew/role credits and visual accents integrate into individual feed tiles without breaking overall grid harmony."
+    },
+    {
+      code: "DESIGN • POSTER",
+      title: "Luruh Poster",
+      image: `${base}design/luruh-poster.webp`,
+      detailImage: "",
+      description: "Poster design crafted to establish the tone, atmosphere, and core visual identity of Luruh across promotional and archive touchpoints."
+    }
+  ];
+
+  const modal = document.getElementById("designModal");
+  const codeEl = document.getElementById("designModalCode");
+  const titleEl = document.getElementById("designModalTitle");
+  const descEl = document.getElementById("designModalDesc");
+  const mainImg = document.getElementById("designModalImg");
+  const detailImg = document.getElementById("designModalDetailImg");
+  const detailWrap = document.getElementById("designModalDetailWrap");
+  const closeBtn = document.getElementById("closeDesignModalBtn");
+
+  function openDesignModal(index) {
+    const item = designsData[index];
+    if (!item || !modal) return;
+
+    if (codeEl) codeEl.textContent = item.code;
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.description;
+
+    if (mainImg) {
+      mainImg.src = item.image;
+      mainImg.alt = item.title;
+    }
+
+    if (detailImg && detailWrap) {
+      if (item.detailImage) {
+        detailImg.src = item.detailImage;
+        detailImg.alt = `${item.title} detail`;
+        detailWrap.classList.remove("hidden");
+      } else {
+        detailImg.src = "";
+        detailWrap.classList.add("hidden");
+      }
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeDesignModal() {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  document.querySelectorAll("[data-design-idx]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.getAttribute("data-design-idx"));
+      if (!Number.isNaN(idx)) openDesignModal(idx);
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeDesignModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeDesignModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDesignModal();
+  });
+</script>

@@ -1,78 +1,124 @@
-<section id="top" class="relative overflow-hidden border-b border-white/10 bg-[#080809] editorial-grid-bg">
-    <div class="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full crimson-orb-left"></div>
-    <div class="pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full crimson-orb-right"></div>
+<section id="top" class="relative min-h-[calc(100svh-69px)] overflow-hidden border-white/10 bg-[#560000] lg:h-[calc(100svh-69px)] lg:min-h-[640px]">
+  <!-- #560000 Studio Backdrop & Subtle Vignette -->
+  <div class="pointer-events-none absolute inset-0 hero-red-backdrop"></div>
 
-    <div class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-20">
-      <!-- Left Column -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-[#dc1e24]/40 bg-[#dc1e24]/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#ff2e35]"></span>
-          <span>VIDEO EDITOR</span>
-        </div>
+  <div class="relative z-10 flex h-full w-full flex-col justify-end px-5 pt-4 pb-10 sm:px-10 sm:pt-6 lg:px-14 lg:pt-6 lg:pb-0 xl:px-20">
+    <!-- Main Layered Poster Stage -->
+    <div class="relative flex flex-1 flex-col justify-end lg:h-full">
+      <!-- Layer 1 (z-10): Giant White PORTOFOLIO Text Behind Photo -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute inset-x-0 top-0 z-10 flex w-full justify-center text-center lg:-top-[0.5svh]"
+      >
+        <span class="font-display-header block origin-top scale-x-[0.88] scale-y-[1.18] text-center text-[clamp(5rem,25.5vw,35rem)] leading-[0.82] tracking-[-0.07em] text-white drop-shadow-[0_12px_35px_rgba(0,0,0,0.45)]">
+          PORTOFOLIO
+        </span>
+      </div>
 
-        <h1 class="font-display-header mt-5 text-6xl leading-[0.92] text-white sm:text-7xl xl:text-[5.5rem]">
-          MOHAMMAD<br />
-          ANWAR
-        </h1>
-
-        <p class="mt-5 max-w-xl text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
-          Based in Yogyakarta, Indonesia — I edit narrative teasers, behind-the-scenes films, and event aftermovies while crafting structured visual &amp; Instagram grid layouts. Focused strictly on frame pacing, sound polish, and graphic composition. (subject to change)
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3.5">
-          <a href="#reel-suite" class="inline-flex items-center gap-2.5 rounded-xl bg-[#dc1e24] px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-lg shadow-[#dc1e24]/25 transition hover:bg-[#ff2e35]">
-            <i data-lucide="play" class="h-4 w-4 fill-current"></i>
-            <span>PLAY SHOWREEL &amp; CUTS</span>
-          </a>
-          <a href="#work-archive" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#121216] px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:border-[#dc1e24]/60">
-            <span>EXPLORE WORKS</span>
-            <i data-lucide="arrow-down-right" class="h-4 w-4 text-[#ff2e35]"></i>
-          </a>
-          <a href="https://drive.google.com/drive/u/0/folders/13ugiZj0dJ7ztqqsznlIDoLiDLDg2JgDH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[#a1a1aa] transition hover:text-white">
-            <span>Google Drive Folder</span>
-            <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
-          </a>
-        </div>
-
-        <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 sm:max-w-lg">
-          <div>
-            <span class="font-display-header block text-4xl text-white sm:text-5xl">3+</span>
-            <span class="mt-0.5 block text-[10px] font-bold tracking-[0.15em] text-[#a1a1aa] uppercase">YEARS EDITING</span>
-          </div>
-          <div>
-            <span class="font-display-header block text-4xl text-[#ff2e35] sm:text-5xl">40+</span>
-            <span class="mt-0.5 block text-[10px] font-bold tracking-[0.15em] text-[#a1a1aa] uppercase">CUTS &amp; LAYOUTS</span>
-          </div>
-          <div>
-            <span class="font-display-header block text-4xl text-white sm:text-5xl">20+</span>
-            <span class="mt-0.5 block text-[10px] font-bold tracking-[0.15em] text-[#a1a1aa] uppercase">CLIENT DELIVERIES</span>
-          </div>
+      <!-- Layer 2 (z-20): Oversized Centered Portrait Scaled to Shoulders/Chest -->
+      <div class="relative z-20 flex justify-center pt-0 lg:absolute lg:inset-0">
+        <div class="hero-portrait-fade relative flex h-[54svh] w-full justify-center overflow-hidden sm:h-[62svh] lg:h-full">
+          <img
+            id="heroPortraitImg"
+            src="/Anwar-hero.webp"
+            alt="Mohammad Anwar — Video Editor"
+            fetchpriority="high"
+            decoding="sync"
+            onerror="this.onerror=null;this.src='/Anwar.webp';"
+            class="-mt-8 h-[88svh] w-auto max-w-none object-contain object-top drop-shadow-[0_24px_48px_rgba(0,0,0,0.7)] sm:-mt-10 sm:h-[104svh] lg:-mt-[9svh] lg:h-[146svh] xl:-mt-[10svh] xl:h-[154svh]"
+          />
+          <!-- Bottom blend into dark section floor -->
+         
         </div>
       </div>
 
-      <!-- Right Column: Portrait Card -->
-      <div class="lg:col-span-5">
-        <div class="relative mx-auto max-w-md rounded-2xl border border-white/15 bg-[#111115] p-3 shadow-2xl">
-          <div class="relative overflow-hidden rounded-xl bg-[#0a0a0c]">
-            <img
-              src="/Anwar.webp"
-              alt="Mohammad Anwar — Video Editor and Visual Designer"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x740/121216/dc1e24?text=MOHAMMAD+ANWAR';"
-              class="portrait-frame h-[430px] w-full object-cover object-top sm:h-[490px]"
-            />
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809] via-transparent to-transparent"></div>
+      <!-- Layer 3 (z-30): Original Text Around the Portrait -->
+      <div class="relative z-30 -mt-10 grid grid-cols-1 gap-8 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-10 lg:mt-0 lg:grid-cols-12 lg:items-end">
+        <!-- Left Overlay Block -->
+        <div class="lg:pointer-events-auto lg:col-span-5 xl:col-span-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#dc1e24]/40 bg-[#dc1e24]/15 px-3.5 py-1 text-[11px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#ff2e35]"></span>
+            <span>VIDEO EDITOR</span>
+          </div>
 
-            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-              <div>
-                <p class="font-mono text-[10px] tracking-[0.18em] text-[#ff2e35] uppercase">EDITOR &amp; DESIGNER</p>
-                <p class="text-base font-bold text-white">Mohammad Anwar</p>
-              </div>
-              <span class="rounded-md border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-sm">
-                @anwaarre
+          <h1 class="font-display-header mt-4 text-6xl leading-[0.9] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)] sm:text-7xl xl:text-[5.25rem]">
+            MOHAMMAD<br />
+            ANWAR
+          </h1>
+
+          <p class="mt-4 max-w-md text-xs leading-relaxed text-[#d4d4d8] sm:text-sm">
+            Based in Yogyakarta, Indonesia — I edit narrative teasers, behind-the-scenes films, and event aftermovies while crafting structured visual &amp; Instagram grid layouts. Focused strictly on frame pacing, sound polish, and graphic composition.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="#reel-suite"
+              class="inline-flex items-center gap-2.5 rounded-xl bg-[#dc1e24] px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-lg shadow-[#dc1e24]/25 transition hover:bg-[#E50914]"
+            >
+              <i data-lucide="play" class="h-4 w-4 fill-current"></i>
+              <span>PLAY SHOWREEL</span>
+            </a>
+            <a
+              href="#work-archive"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#121216]/90 px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#dc1e24]/60"
+            >
+              <span>EXPLORE WORKS</span>
+              <i data-lucide="arrow-down-right" class="h-4 w-4 text-[#ff2e35]"></i>
+            </a>
+            <a
+              href="https://drive.google.com/drive/u/0/folders/13ugiZj0dJ7ztqqsznlIDoLiDLDg2JgDH"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[#d4d4d8] transition hover:text-white"
+            >
+              <span>Google Drive Folder</span>
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Spacer over centered portrait -->
+        <div class="hidden lg:block lg:col-span-4 xl:col-span-5"></div>
+
+        <!-- Right Overlay Block: Original Stats -->
+        <div class="lg:pointer-events-auto lg:col-span-3 lg:flex lg:justify-end">
+          <div class="grid w-full grid-cols-3 gap-4 border-t border-white/15 pt-5 lg:max-w-[220px] lg:grid-cols-1 lg:gap-0 lg:border-t-0 lg:pt-0">
+            <div class="lg:flex lg:items-center lg:gap-4 lg:border-b lg:border-white/15 lg:pb-3.5">
+              <span class="font-display-header block text-4xl leading-none text-white sm:text-5xl">3+</span>
+              <span class="mt-1 block text-[10px] font-bold leading-tight tracking-[0.15em] text-[#a1a1aa] uppercase lg:mt-0">
+                YEARS<br class="hidden lg:inline" /> EDITING
+              </span>
+            </div>
+            <div class="lg:flex lg:items-center lg:gap-4 lg:border-b lg:border-white/15 lg:py-3.5">
+              <span class="font-display-header block text-4xl leading-none text-[#ff2e35] sm:text-5xl">40+</span>
+              <span class="mt-1 block text-[10px] font-bold leading-tight tracking-[0.15em] text-[#a1a1aa] uppercase lg:mt-0">
+                CUTS &amp;<br class="hidden lg:inline" /> LAYOUTS
+              </span>
+            </div>
+            <div class="lg:flex lg:items-center lg:gap-4 lg:pt-3.5">
+              <span class="font-display-header block text-4xl leading-none text-white sm:text-5xl">20+</span>
+              <span class="mt-1 block text-[10px] font-bold leading-tight tracking-[0.15em] text-[#a1a1aa] uppercase lg:mt-0">
+                CLIENT<br class="hidden lg:inline" /> DELIVERIES
               </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<style>
+  .hero-red-backdrop {
+    background-color: #560000;
+    background-image: radial-gradient(
+      ellipse 85% 80% at 50% 44%,
+      rgba(86, 0, 0, 0) 32%,
+      rgba(20, 2, 3, 0.55) 70%,
+      rgba(8, 8, 9, 0.95) 100%
+    );
+    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.72);
+  }
+
+
+</style>

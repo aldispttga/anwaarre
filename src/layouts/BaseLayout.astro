@@ -17,6 +17,7 @@ const {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
 
+  <link rel="preload" as="image" href="/Anwar-hero.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -24,9 +25,52 @@ const {
     rel="stylesheet"
   />
 
+  <style is:inline>
+    #pagePreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #080809;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    }
+    #pagePreloader.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes preloaderSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .preloader-bar {
+      animation: preloaderSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+  <noscript><style>#pagePreloader { display: none !important; }</style></noscript>
+
   <script is:inline src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="antialiased selection:bg-[#dc1e24] selection:text-white">
+  <!-- Initial Page Preloader (prevents unstyled red hero flash before portrait & fonts load) -->
+  <div id="pagePreloader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4 px-6 text-center">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#dc1e24]/60 bg-[#560000]/40 font-display-header text-2xl text-[#ff2e35] shadow-lg shadow-[#dc1e24]/20">
+        MA
+      </div>
+      <div class="space-y-1">
+        <p class="font-mono text-[11px] font-bold tracking-[0.26em] text-white uppercase">MOHAMMAD ANWAR</p>
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#71717a] uppercase">LOADING PORTOFOLIO</p>
+      </div>
+      <div class="relative h-0.5 w-36 overflow-hidden rounded-full bg-white/10">
+        <span class="preloader-bar absolute inset-y-0 left-0 w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#ff2e35] to-transparent"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-[#dc1e24]/60 bg-[#141418]/95 px-4 py-3 text-xs font-medium text-white shadow-2xl backdrop-blur-md">
     <span class="h-2 w-2 rounded-full bg-[#ff2e35]"></span>
@@ -55,7 +99,7 @@ const {
 
       <div class="flex items-center gap-2.5">
         <a href="https://instagram.com/anwaarre" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#121216] px-3 py-2 text-xs font-semibold text-white transition hover:border-[#dc1e24] hover:text-[#ff2e35]">
-          <i data-lucide="instagram" class="h-3.5 w-3.5"></i>
+          <i data-lucide="instagram"></i>
           <span>@anwaarre</span>
         </a>
         <a href="#contact" class="hidden rounded-lg bg-[#dc1e24] px-3.5 py-2 text-xs font-bold tracking-[0.12em] text-white uppercase transition hover:bg-[#ff2e35] sm:inline-flex">
@@ -70,44 +114,97 @@ const {
   </main>
 
   <!-- Contact Footer -->
-  <footer id="contact" class="bg-[#080809] py-16">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="flex flex-col justify-between gap-8 rounded-2xl border border-white/12 bg-[#111115] p-6 sm:p-10 lg:flex-row lg:items-center">
-        <div>
-          <p class="font-mono text-xs font-bold tracking-[0.18em] text-[#ff2e35] uppercase">OPEN FOR EDITING &amp; DESIGN PROJECTS</p>
-          <h2 class="font-display-header mt-2 text-4xl text-white sm:text-5xl">WORK WITH MOHAMMAD ANWAR</h2>
-          <p class="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a1aa] sm:text-sm">
-            Available for film teasers, BTS edits, event aftermovies, and visual/Instagram grid design in Yogyakarta or remote.
-          </p>
-        </div>
+  <footer id="contact" class="mx-auto max-w-6xl px-6 pb-12 pt-6">
+    <div class="rounded-3xl border border-white/12 bg-[#111115] px-6 py-10 text-center">
+      <p class="font-mono text-[11px] font-bold tracking-[0.2em] text-[#ff2e35] uppercase">
+        OPEN FOR EDITING &amp; DESIGN PROJECTS
+      </p>
+      <h2 class="font-display-header mt-2 text-4xl text-white sm:text-5xl">
+        WORK WITH ME!
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#a1a1aa]">
+        Available for film teasers, BTS edits, event aftermovies, and visual/Instagram grid design in Yogyakarta or remote.
+      </p>
 
-        <div class="flex flex-col gap-3 sm:min-w-[300px]">
-          <button id="copyEmailBtn" class="flex items-center justify-between rounded-xl border border-white/15 bg-[#0b0b0e] px-4 py-3 text-left transition hover:border-[#dc1e24]">
-            <span class="flex items-center gap-2.5 text-xs font-medium text-white sm:text-sm">
-              <i data-lucide="mail" class="h-4 w-4 text-[#ff2e35]"></i>
-              <span>anwar.editdesign@gmail.com</span>
-            </span>
-            <span class="font-mono text-[10px] text-[#a1a1aa] uppercase">COPY</span>
-          </button>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          data-copy-email="anwar.editdesign@gmail.com"
+          class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-[#16161c] px-4 py-3 text-sm text-white transition hover:border-[#dc1e24]"
+        >
+          <span class="text-[#ff2e35]">✉</span>
+          <span>anwarrestudio@gmail.com</span>
+          <span class="font-mono text-[10px] tracking-wider text-[#a1a1aa] uppercase">COPY</span>
+        </button>
 
-          <div class="grid grid-cols-2 gap-3">
-            <a href="https://instagram.com/anwaarre" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0b0b0e] px-4 py-3 text-xs font-semibold text-white transition hover:border-[#dc1e24] hover:text-[#ff2e35]">
-              <i data-lucide="instagram" class="h-4 w-4"></i>
-              <span>@anwaarre</span>
-            </a>
-            <a href="https://drive.google.com/drive/u/0/folders/13ugiZj0dJ7ztqqsznlIDoLiDLDg2JgDH" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-[#dc1e24] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#ff2e35]">
-              <i data-lucide="folder-open" class="h-4 w-4"></i>
-              <span>Drive Folder</span>
-            </a>
-          </div>
-        </div>
-      </div>
+        <a
+          href="https://instagram.com/anwaarre"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-[#16161c] px-5 py-3 text-sm font-medium text-white transition hover:border-[#dc1e24]"
+        >
+          @anwaarre
+        </a>
 
-      <div class="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-[#71717a] sm:flex-row">
-        <p>© 2026 Mohammad Anwar (@anwaarre) • Yogyakarta, Indonesia</p>
-        <p>Video Editing &amp; Visual Design Portfolio</p>
+        <a
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#dc1e24] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#b9181d]"
+        >
+          <span>📁</span>
+          <span>Drive Folder</span>
+        </a>
       </div>
     </div>
   </footer>
+  <script is:inline>
+    (() => {
+      const preloader = document.getElementById("pagePreloader");
+      if (!preloader) return;
+
+      let dismissed = false;
+      const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        preloader.classList.add("is-ready");
+        setTimeout(() => preloader.remove(), 600);
+      };
+
+      const heroImg = document.getElementById("heroPortraitImg");
+      const waitImage = () =>
+        new Promise((resolve) => {
+          if (!heroImg) return resolve();
+          if (heroImg.complete) {
+            if (typeof heroImg.decode === "function") {
+              heroImg.decode().then(resolve).catch(resolve);
+            } else {
+              resolve();
+            }
+            return;
+          }
+          heroImg.addEventListener("load", () => {
+            if (typeof heroImg.decode === "function") {
+              heroImg.decode().then(resolve).catch(resolve);
+            } else {
+              resolve();
+            }
+          }, { once: true });
+          heroImg.addEventListener("error", resolve, { once: true });
+        });
+
+      const waitFonts = document.fonts && document.fonts.ready
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 250));
+      const maxTimeout = setTimeout(dismiss, 2200);
+
+      Promise.all([waitImage(), waitFonts, minDelay]).then(() => {
+        clearTimeout(maxTimeout);
+        requestAnimationFrame(dismiss);
+      });
+    })();
+  </script>
 </body>
 </html>

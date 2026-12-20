@@ -3,37 +3,73 @@
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p class="font-mono text-xs font-bold tracking-[0.18em] text-[#ff2e35] uppercase">VIDEO PLAYBACK SUITE</p>
-          <h2 class="font-display-header mt-1 text-4xl text-white sm:text-5xl">EDITED VIDEO REEL</h2>
+          <h2 class="font-display-header mt-1 text-4xl text-white sm:text-5xl">EDITED VIDEO</h2>
         </div>
-        <p class="max-w-md text-xs leading-relaxed text-[#a1a1aa] sm:text-sm">
-          Switch directly between Mohammad Anwar's edited video files hosted on Google Drive, or toggle the interactive timeline waveform view.
-        </p>
       </div>
 
       <!-- Video Selector Tabs -->
       <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <!--LURUH TEASER -->
         <button data-vid-index="0" id="vidTab-0" class="vid-tab flex items-center justify-between rounded-xl border border-[#dc1e24] bg-[#181012] p-4 text-left transition">
           <div>
-            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase">01 • TEASER FILM (.MOV)</span>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#ff2e35] uppercase">01 • LURUH TEASER</span>
             <span class="mt-1 block text-sm font-bold text-white">TEASER LURUH_2026.mov</span>
           </div>
           <i data-lucide="play-circle" class="h-5 w-5 shrink-0 text-[#ff2e35]"></i>
         </button>
 
+        <!--BTS LURUH -->
         <button data-vid-index="1" id="vidTab-1" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
           <div>
-            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">02 • BTS DOCUMENTARY (.MOV)</span>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">02 • LURUH BEHIND THE SCENE</span>
             <span class="mt-1 block text-sm font-bold text-white">BTS LURUH.mov</span>
           </div>
           <i data-lucide="film" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
         </button>
 
+        <!--AFTER MOVIE MIRSANI 2026 -->
         <button data-vid-index="2" id="vidTab-2" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
           <div>
-            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">03 • EVENT AFTERMOVIE (.MP4)</span>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">03 • MIRSANI AFTERMOVIES</span>
             <span class="mt-1 block text-sm font-bold text-white">AFTER MOVIE MIRSANI 2026.mp4</span>
           </div>
           <i data-lucide="clapperboard" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+
+        <!--AFTER MOVIE WISUDA -->
+        <button data-vid-index="3" id="vidTab-3" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">04 • AKRB GRADUATION AFTERMOVIES</span>
+            <span class="mt-1 block text-sm font-bold text-white">AFTER MOVIE WISUDA AKRB YOGYAKARTA 2025.mp4</span>
+          </div>
+          <i data-lucide="film" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+
+        <!--COMPANY PROFILE DINAS PERIKANAN PASURUAN -->
+        <button data-vid-index="4" id="vidTab-4" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">05 • DINAS PERIKANAN PASURUAN COMPANY PROFILE</span>
+            <span class="mt-1 block text-sm font-bold text-white">DINAS PERIKANAN KABUPATEN PASURUAN.mp4</span>
+          </div>
+           <i data-lucide="clapperboard" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+
+        <!--FAREWELL PARTY SD MUHAMMADIYAH PAKEL YOGYAKARTA -->
+        <button data-vid-index="5" id="vidTab-5" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">06 • FAREWELL PARTY SD MUH PAKEL YOGYAKARTA</span>
+            <span class="mt-1 block text-sm font-bold text-white">FAREWELL_PARTY.mp4</span>
+          </div>
+          <i data-lucide="film" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
+        </button>
+        
+        <!--ID'S PROGRAM -->
+         <button data-vid-index="6" id="vidTab-6" class="vid-tab flex items-center justify-between rounded-xl border border-white/10 bg-[#111115] p-4 text-left transition hover:border-white/25">
+          <div>
+            <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#a1a1aa] uppercase">07 • KKN VARIETY SHOW ID'S PROGRAM</span>
+            <span class="mt-1 block text-sm font-bold text-white">IDS PROGRAM BUMPER.mp4</span>
+          </div>
+           <i data-lucide="clapperboard" class="h-5 w-5 shrink-0 text-[#a1a1aa]"></i>
         </button>
       </div>
 
@@ -51,12 +87,6 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="btnViewDrive" class="rounded-lg bg-[#dc1e24] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase transition">
-              DRIVE PLAYER
-            </button>
-            <button id="btnViewTimeline" class="rounded-lg border border-white/15 bg-[#0d0d11] px-3 py-1.5 text-[11px] font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:text-white">
-              TIMELINE VIEW
-            </button>
             <a id="directDriveLink" href="https://drive.google.com/file/d/1-REy_QxI_C8ynm4XtlDJAFDg1m7mfuCC/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:border-[#dc1e24]">
               <span>Drive File</span>
               <i data-lucide="external-link" class="h-3 w-3"></i>
