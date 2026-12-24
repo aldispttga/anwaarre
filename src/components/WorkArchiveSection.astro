@@ -23,10 +23,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             COMMERCIAL (2)
           </button>
            <button data-filter="EVENT" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
-            EVENT (4)
+            EVENT (5)
           </button>
           <button data-filter="CONTENT" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
-            CONTENT (1)
+            CONTENT (3)
           </button>
           <button data-filter="DESIGN" class="archive-filter rounded-lg border border-white/15 bg-[#121216] px-4 py-2 text-xs font-bold tracking-wider text-[#a1a1aa] uppercase transition hover:border-[#dc1e24]/60 hover:text-white">
             DESIGN (3)
@@ -385,7 +385,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
               <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
                 SHORT-FORM EDIT
               </p>
-              <h3 class="font-display-header mt-1 text-3xl text-white">SHORT FORM YOUTUBE PODCAST</h3>
+              <h3 class="font-display-header mt-1 text-3xl text-white">CINEMA PODCAST TEASER</h3>
              <button
                 type="button"
                 class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
@@ -404,7 +404,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         </article>
 
         <!--WEDDING RESEPSI -->
-            <article
+        <article
           data-type="EVENT"
           data-play-vid="8"
           class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
@@ -445,6 +445,144 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <div class="border-t border-white/10 p-5">
             <p class="text-xs leading-relaxed text-[#a1a1aa]">
               Intimate wedding reception highlight for Fatim & Tamyis capturing emotional vows, guest warmth, and soft romantic color grading with smooth cinematic pacing.
+            </p>
+          </div>
+        </article>
+
+        <!--DAUL DUG -->
+        <article
+          data-type="EVENT"
+          data-play-vid="9"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/daul.webp`}
+              alt="CULTURAL TRADITION frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/50"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>EVENT</span>
+              <span>02:01</span>
+            </div>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                CULTURAL TRADIION HIGHLIGHT
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">DAUL DUG TRADTIONS OF MADURA ISLAND</h3>
+             <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Cultural event edit documenting Madura Island's Daul Dug tradition, balancing rhythmic percussion energy, crowd atmosphere, and cohesive documentary pacing.
+            </p>
+          </div>
+        </article>
+
+        <!--IG CONTENT -->
+        <article
+          data-type="CONTENT"
+          data-play-vid="10"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/konten-umkm.webp`}
+              alt="CONTENT frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/50"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>CONTENT</span>
+              <span>00:18</span>
+            </div>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                SOCIAL MEDIA CONTENT
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">SHORT UMKM CONTENT</h3>
+             <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Short-form promotional edit for a local UMKM stall, pairing appetizing street-side visuals, crisp pacing, and clear mobile framing to drive viewer interest.
+            </p>
+          </div>
+        </article>
+
+        <!--TIKTOK CONTENT -->
+        <article
+          data-type="CONTENT"
+          data-play-vid="11"
+          class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
+        >
+          <div class="relative flex h-56 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#231013] via-[#121216] to-[#0a0a0d] p-5">
+            <!-- Video Thumbnail Image -->
+            <img
+              src={`${base}thumbs/tiktok-content.webp`}
+              alt="CONTENT frame"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-75"
+            />
+            <!-- Dark Gradient Overlay for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/85 via-transparent to-black/50"></div>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#a1a1aa]">
+              <span>CONTENT</span>
+              <span>00:39</span>
+            </div>
+
+            <!-- Title & Play Pill -->
+            <div class="relative z-10">
+              <p class="font-mono text-[10px] font-bold tracking-[0.15em] text-[#ff2e35] uppercase">
+                SOCIAL MEDIA CONTENT
+              </p>
+              <h3 class="font-display-header mt-1 text-3xl text-white">TEASER TIKTOK</h3>
+             <button
+                type="button"
+                class="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 text-xs font-semibold text-white transition group-hover:border-[#dc1e24] group-hover:bg-[#dc1e24]"
+              >
+                <span aria-hidden="true">▶</span>
+                <span>Play in Player</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 p-5">
+            <p class="text-xs leading-relaxed text-[#a1a1aa]">
+              Fast-paced TikTok teaser edit leaning into bold on-screen text, crowd energy, and snappy beat cuts for high short-form retention.
             </p>
           </div>
         </article>
@@ -497,7 +635,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         </article>
 
         <!--Senandika FM -->
-         <article
+        <article
           data-type="DESIGN"
           data-design-idx="1"
           class="archive-card group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#111115] transition hover:border-[#dc1e24]/60"
